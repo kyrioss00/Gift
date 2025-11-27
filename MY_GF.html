@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+    <span style="color: aliceblue;"><title>BABI</title></span>                                                                 
+    
+    <link rel="stylesheet" href="my first.css">
+
+    
+
+    
+
+    <style>
+        
+        .envelope-container.slide-hidden {
+        opacity: 0;
+        transform: translateY(50px); /* start below */
+        transition: all 5s ease;
+        }
+
+        .envelope-container.slide-show {
+        opacity: 1;
+        transform: translateY(0); /* slide up to place */
+        transition: all 5s ease;
+        }   
+        HEAD{
+        color: antiquewhite;
+        }
+        html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+                            
+        }
+
+        #background-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures the video covers the entire screen without distortion */
+        z-index: -1; /* Keeps the video behind other content */
+        }
+
+
+        label{
+        color: azure;       
+        }
+        body{
+    
+        background-color: antiquewhite;
+        }
+        #hiddenMessage{
+        background-color: antiquewhite; color: rgb(17, 15, 16); border-radius: 5px; border: 2px solid; border-color: rgb(0, 0, 0);
+        border-style: dotted;
+        padding: 50px;
+        }
+
+        h1{
+        color: rgb(15, 14, 14);
+            
+        }
+        #b1{
+        background-color: black; color: antiquewhite; border: 2px solid; border-color: red; border-radius: 5px;
+        }
+        #b2{
+        background-color: brown; color: antiquewhite; border: 2px solid; border-color: black; border-radius: 5px;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            color: #333;
+        }
+        .card {
+            background: #333;border:2px solid; border-color:white;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-top: 20px;
+            background: #ff6f91;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .button:hover {
+            background: #ff3f6c;
+        }
+        .balloons {
+            margin-top: 20px;
+            font-size: 2.5rem;
+        }
+            .envelope-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+        .envelope {
+            font-size: 3rem;
+            animation: float 2s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+            .hidden-message {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            background: #ffd5b6;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+        .hidden-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .envelope {
+            font-size: 3rem;
+            animation: float 2s infinite ease-in-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope.opened {
+            transform: rotateX(180deg);
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+            #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .envelope-wrapper {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            cursor: pointer;
+        }
+        .envelope-back,
+        .envelope-front,
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: #ffebd9;
+            border-radius: 8px;
+        }
+        .envelope-front {
+            z-index: 3;
+        }
+        .envelope-flap {
+            background: #ffd5b6;
+            transform-origin: top;
+            z-index: 4;
+            transition: transform 0.6s ease;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+        }
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+
+        
+}
+/* Rolling Letter Animation */
+.letter-scroll {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1.2s ease;
+}
+
+/* When shown */
+.letter-scroll.show {
+    max-height: 3000px; /* Increase if your message is longer */
+}
+
+
+        .hidden-message {
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            background: rgba(235, 123, 186, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.7s ease;
+            
+            
+            
+        }
+        .hidden-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="balloons">🎈🎉🎂🎈</div>
+        <h1><center><I style="color: #ff6f91;">HAPPY BIRTHDAY BAB</I></center></h1>
+        <p style="color: white;">
+            I hope you feel the love you give to everyone ten times over.<br>
+            You deserve a birthday as wonderful as you.<br>
+        </p>
+        <a class="button" href="#" onclick="showEnvelope()">Click for Surprise</a>
+    </div>
+    <div id="envelopeSection" class="envelope-container slide-hidden">
+    <div class="envelope-wrapper" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+    </div>
+    </div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div id="hiddenMessage" class="hidden-message letter-scroll">
+
+        <h4 style="text-align: left;"><i> Dearest birthday pretty, Key</i></h4>
+        <br>
+        <CENTER>
+            <i>
+                
+                <P>Ilang months na tayo nag-uusap bab, pero hanggang ngayon di ko pa rin ma-imagine na magiging girlfriend kita. Napapaisip pa rin ako kung totoo talaga ’to haha. Alam mo ’yung feeling na parang hindi ka makapaniwala kasi parang sobrang ganda ng nangyayari? Ganun araw-araw kapag kausap kita. Marinig ko lang boses mo sa call or sa personal nawawala sakit ng katawan ko thank you bab ikaw nagbibigay kulay sa madilim kong mundo.</P> 
+                <P>Minsan mapapaisip ako, “Deserve ko ba ’to? Totoo ba talaga na may isang kagaya niya na pipiliin ako?” Pero sa bawat araw na dumadaan, pinapatunayan mo sakin na oo, totoo toh. Totoo ka. Totoo tayo. Ang daming nagbago sa routine ko simula dumating ka sa buhay ko . Dati normal langgising, kain, tulog, ulit. Pero ngayon may something new. May excitement. May rason para ngumiti kahit walang dahilan. Kahit busy ako, kahit pagod ako, pag nag message ka, parang nagiging magaan lahat.</P>
+                <P>Thank you, bab, kasi hindi mo alam kung gaano mo ako napasaya. Na-appreciate ko lahat kahit yung mga simpleng “kumain ka na?” o “ingat ka ah” Kasi sa dami ng tao sa mundo, ako pa yung inaalala mo. Thank you kasi hinayaan mo akong maging boyfriend mo, makilala ka. Yung good sides mo, yung ganda mo, yung ka-sweetan mo, pati yung mga mood swings mo minsan lahat yun mahalaga sakin. And thank you kasi pinili mo ako kahit hindi ako perfect.</P>
+                <p>Promise bab, hindi ako mawawala sa’yo. Hindi ako aalis. Hindi ako magsasawa. Hindi ko man masabi lagi perfectly, pero araw-araw ikaw yung gusto ko kausap, ikaw yung hinahanap ko, ikaw yung nagpapagaan ng loob ko, ikaw ay parte ng buhay ko.</p>
+                <p>Gagawin ko parin yung Intensyon ko sayo, mas makasama ka, mas tumagal tayo. Pag may problema wag ka pa mahiya sabihin Sakin kasi makikinig ako and intindihin kita bab nandito lang ako kahit hinde ako magaling mag comfort tra-try ko parin para mapagaan ko loob mo or mapasaya kita.</p>
+                <P>Thankful ako ikaw yung binigay Sakin ni lord na makakasama ko hanggang pagtanda. Aalagaan, iingatan kita kasi ikaw yung magandang binigay Sakin ni lord promise ko Yun sa kanya and then sa parents mo hinde ako perfect bf or hinde ko mabigay mga material na bagay pero gagawin ko lahat para sayo . </P>
+                <P>Pag may problema bab wag mo kalimutan mag pray ah si lord na bahala dyan may reason bakit nya binibigay mga problema hinde nya ibibigay Yun kung hinde mo kaya malagpasan. Okay lang bab mapagod normal lang Yun basta wag mo lang kalimutan mag pahinga talented kaya yang nurse ko ang galing-galing haha. Pursue mo lang yung pangarap mo nandito lang ako bab lagi kita susuportahan sa lahat, pangarap ko rin na maachieve mo pangarap mo para sa sarili mo and sa family mo.</P>
+                <P>KEEP GOING, I SEE YOU AND I AM PROUD OF YOU ^^</P>
+                <P>Sana tayo hanggang huli, bab. Sana hindi ka mapagod. Sana hindi ka magduda. Kasi ako, sigurado ako ikaw talaga. I love you bab, sobraa. Hindi biro, hindi trip, hindi dahil birthday mo lang. Totoo. Ikaw yung gusto ko makasama hanggang Pag Tanda naten dalawa, bab. Ikaw lang. 💗</P>
+                <P>HAPPY BIRTHDAY TO MY PRETTIEST NURSE .... ^^</P>
+                <P>DAILY REMINDER : I LOVE YOU SOO MUCHH BAB </P>
+
+
+            </i>
+        </CENTER>
+        <br>
+        <h4 style="text-align:right;"> <i>Your intro bird bf</i></h4>
+        <h5 style="text-align: right;"><i><u> Ky ᕙ⁠(⁠^^⁠⁠)⁠ᕗ</u></i></h5>
+    </div>
+
+
+
+    
+
+  
+    <script>
+        function showEnvelope() {
+        const envelope = document.getElementById('envelopeSection');
+        envelope.classList.remove('slide-hidden');
+        envelope.classList.add('slide-show');
+        window.scrollTo({ top: envelope.offsetTop, behavior: 'smooth' });
+        }
+        function openEnvelope() {
+        const envelope = document.querySelector('.envelope-wrapper');
+        const message = document.getElementById('hiddenMessage');
+
+    // Toggle open/close
+        envelope.classList.toggle('opened');
+
+    // If opened
+        if (envelope.classList.contains('opened')) {
+        setTimeout(() => {
+            message.classList.add('show');
+            startConfetti();
+        }, 500);
+         } 
+    // If closed
+        else {
+            message.classList.remove('show');
+            stopConfetti(); // <-- stop confetti when closing
+        }
+}
+    </script>
+    
+    
+    
+    <script>
+        let confettiRunning = false;
+let confettiFrame; // to cancel animation
+
+function stopConfetti() {
+    confettiRunning = false;
+    cancelAnimationFrame(confettiFrame);
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); // remove confetti
+}
+
+
+        // Confetti animation
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function startConfetti() {
+        confettiRunning = true;
+        confettiPieces = [];
+
+        for (let i = 0; i < 150; i++) {
+            confettiPieces.push({
+                x: Math.random() * confettiCanvas.width,
+                y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                size: Math.random() * 8 + 4,
+                speed: Math.random() * 3 + 2,
+                color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+                });
+            }
+
+            animateConfetti();
+        }
+
+
+        function animateConfetti() {
+            if (!confettiRunning) return;  // stop animation immediately
+
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            confettiPieces.forEach((p) => {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            p.y += p.speed;
+            if (p.y > confettiCanvas.height) p.y = -p.size;
+            });
+
+            confettiFrame = requestAnimationFrame(animateConfetti);
+        }
+
+    </script>
+    
+    <BODY>
+        <div class="video-background">
+            <video autoplay muted loop id="background-video">
+                <source src="Pink - HD Video Background Loop.mp4" type="video/mp4">                                                               
+            </video>
+
+            <audio autoplay loop src="Spring Snow.mp3"></audio>
+        </div>
+
+    </BODY>   
+</html> 
+
+
+
